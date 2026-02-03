@@ -5,21 +5,29 @@ function Login() {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [message, setMessage] = useState("");
-  localStorage.setItem("demoUser", JSON.stringify({
-    username: "samal-1234",
-    password: "0987654"
-  }));
+
+  // Demo user for local login
+  localStorage.setItem(
+    "demoUser",
+    JSON.stringify({
+      username: "samal-1234",
+      password: "0987654",
+    })
+  );
 
   const handleLogin = (e) => {
     e.preventDefault();
-    
- 
 
     if (username && password) {
       setMessage("✅ Login successful!");
     } else {
       setMessage("❌ Please enter username and password");
     }
+  };
+
+  // Demo Facebook login
+  const handleFacebookLogin = () => {
+    setMessage("🔵 Logged in with Facebook!");
   };
 
   return (
@@ -43,12 +51,20 @@ function Login() {
             onChange={(e) => setPassword(e.target.value)}
             required
           />
+
           <p className="forgot-password">
-          <a href="/forgot-password">Forgotten password?</a>
+            <a href="/forgot-password">Forgotten password?</a>
           </p>
+
           <button type="submit">Log in</button>
-          
         </form>
+
+        {/* Facebook login button */}
+        <div className="facebook-login">
+          <button onClick={handleFacebookLogin}>
+            Log in with Facebook
+          </button>
+        </div>
 
         {message && <p className="message">{message}</p>}
       </div>
@@ -61,7 +77,5 @@ function Login() {
     </div>
   );
 }
-
-
 
 export default Login;
